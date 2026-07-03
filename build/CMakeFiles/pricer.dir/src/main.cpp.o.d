@@ -920,4 +920,5 @@ CMakeFiles/pricer.dir/src/main.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/weibull_distribution.h \
   /Users/gonzalo/projects/mc-pricer/src/black_scholes.hpp \
   /Users/gonzalo/projects/mc-pricer/src/monte_carlo.hpp \
-  /Users/gonzalo/projects/mc-pricer/src/greeks.hpp
+  /Users/gonzalo/projects/mc-pricer/src/greeks.hpp \
+  /Users/gonzalo/projects/mc-pricer/src/heston.hpp

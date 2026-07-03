@@ -201,6 +201,19 @@ CMAKE_TAPI:FILEPATH=/Library/Developer/CommandLineTools/usr/bin/tapi
 // Studio IDE projects all commands are done without /nologo.
 CMAKE_VERBOSE_MAKEFILE:BOOL=FALSE
 
+//Overwrite cached values read from Python library (classic search).
+// Turn off if cross-compiling and manually setting these values.
+PYBIND11_PYTHONLIBS_OVERWRITE:BOOL=ON
+
+//Python version to use for compiling modules
+PYBIND11_PYTHON_VERSION:STRING=
+
+//Path to a program.
+PYTHON_EXECUTABLE:FILEPATH=/opt/anaconda3/envs/mcpricer/bin/python
+
+//Path to a library.
+PYTHON_LIBRARY:FILEPATH=/opt/anaconda3/envs/mcpricer/lib/libpython3.12.dylib
+
 //Value Computed by CMake
 mc_pricer_BINARY_DIR:STATIC=/Users/gonzalo/projects/mc-pricer/build
 
@@ -209,6 +222,9 @@ mc_pricer_IS_TOP_LEVEL:STATIC=ON
 
 //Value Computed by CMake
 mc_pricer_SOURCE_DIR:STATIC=/Users/gonzalo/projects/mc-pricer
+
+//No help, variable specified on the command line.
+pybind11_DIR:UNINITIALIZED=/opt/anaconda3/envs/mcpricer/lib/python3.12/site-packages/pybind11/share/cmake/pybind11
 
 
 ########################
@@ -344,4 +360,30 @@ CMAKE_TAPI-ADVANCED:INTERNAL=1
 CMAKE_UNAME:INTERNAL=/usr/bin/uname
 //ADVANCED property for variable: CMAKE_VERBOSE_MAKEFILE
 CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
+//Details about finding PYTHON
+FIND_PACKAGE_MESSAGE_DETAILS_PYTHON:INTERNAL=/opt/anaconda3/envs/mcpricer/bin/python3.12.13
+//Details about finding PythonInterp
+FIND_PACKAGE_MESSAGE_DETAILS_PythonInterp:INTERNAL=[/opt/anaconda3/envs/mcpricer/bin/python][v3.12.13(3.8)]
+//Test HAS_FLTO
+HAS_FLTO:INTERNAL=1
+//Test HAS_FLTO_THIN
+HAS_FLTO_THIN:INTERNAL=1
+//ADVANCED property for variable: PYTHON_EXECUTABLE
+PYTHON_EXECUTABLE-ADVANCED:INTERNAL=1
+PYTHON_INCLUDE_DIRS:INTERNAL=/opt/anaconda3/envs/mcpricer/include/python3.12
+PYTHON_IS_DEBUG:INTERNAL=0
+PYTHON_LIBRARIES:INTERNAL=/opt/anaconda3/envs/mcpricer/lib/libpython3.12.dylib
+//ADVANCED property for variable: PYTHON_LIBRARY
+PYTHON_LIBRARY-ADVANCED:INTERNAL=1
+PYTHON_MODULE_DEBUG_POSTFIX:INTERNAL=
+PYTHON_MODULE_EXTENSION:INTERNAL=.cpython-312-darwin.so
+PYTHON_MODULE_PREFIX:INTERNAL=
+PYTHON_VERSION:INTERNAL=3.12.13
+PYTHON_VERSION_MAJOR:INTERNAL=3
+PYTHON_VERSION_MINOR:INTERNAL=12
+Python_ADDITIONAL_VERSIONS:INTERNAL=3.12;3.11;3.10;3.9;3.8
+_PYBIND11_CROSSCOMPILING:INTERNAL=OFF
+_Python:INTERNAL=PYTHON
+//Directories where pybind11 and possibly Python headers are located
+pybind11_INCLUDE_DIRS:INTERNAL=/opt/anaconda3/envs/mcpricer/lib/python3.12/site-packages/pybind11/include;/opt/anaconda3/envs/mcpricer/include/python3.12
 

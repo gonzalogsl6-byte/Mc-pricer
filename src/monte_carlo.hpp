@@ -58,5 +58,57 @@ inline Result european_price(double S0, double K, double r, double sigma, double
     double std_error = std::sqrt(variance / n_paths);   // error of the mean
     return { mean, std_error };
 }
+// --- Reduccion de varianza (Fase 4) ---
 
+// Variables antiteticas: por cada Z usamos +Z y -Z. n_pairs pares = 2*n_pairs evaluaciones.
+inline Result european_price_antithetic(double S0, double K, double r, double sigma, double T,
+                                        int type, long n_pairs, std::mt19937_64& rng) {
+    std::normal_distribution<double> Z(0.0, 1.0);
+    double disc = std::exp(-r * T), sum = 0.0, sum_sq = 0.0;
+    for (long i = 0; i < n_pairs; ++i) {
+        double z = Z(rng);
+        double st1 = gbm_terminal(S0, r, sigma, T,  z);
+        double st2 = gbm_terminal(S0, r, sigma, T, -z);
+        double p1 = (type == +1) ? std::max(st1 - K, 0.0) : std::max(K - st1, 0.0);
+        double p2 = (type == +1) ? std::max(st2 - K, 0.0) : std::max(K - st2, 0.0);
+        double s = disc * 0.5 * (p1 + p2);   // una muestra antitetica
+        sum += s; sum_sq += s * s;
+    }
+    double mean = sum / n_pairs;
+    double var = sum_sq / n_pairs - mean * mean;
+    return { mean, std::sqrt(var / n_pairs) };
+}
+
+// Variable de control: usamos disc*S_T, cuya media exacta es S0.
+// Estimamos el coeficiente beta con un pilotaje y lo aplicamos en la corrida principal.
+inline Result european_price_control(double S0, double K, double r, double sigma, double T,
+                                     int type, long n, std::mt19937_64& rng) {
+    std::normal_distribution<double> Z(0.0, 1.0);
+    double disc = std::exp(-r * T);
+    double EX = S0;  // E[disc * S_T] = S0
+
+    long n_pilot = std::min<long>(n / 10, 50000);
+    double sY = 0, sX = 0, sXY = 0, sXX = 0;
+    for (long i = 0; i < n_pilot; ++i) {
+        double ST = gbm_terminal(S0, r, sigma, T, Z(rng));
+        double Y = disc * ((type == +1) ? std::max(ST - K, 0.0) : std::max(K - ST, 0.0));
+        double X = disc * ST;
+        sY += Y; sX += X; sXY += X * Y; sXX += X * X;
+    }
+    double covXY = sXY / n_pilot - (sX / n_pilot) * (sY / n_pilot);
+    double varX  = sXX / n_pilot - (sX / n_pilot) * (sX / n_pilot);
+    double beta = covXY / varX;
+
+    double sum = 0.0, sum_sq = 0.0;
+    for (long i = 0; i < n; ++i) {
+        double ST = gbm_terminal(S0, r, sigma, T, Z(rng));
+        double Y = disc * ((type == +1) ? std::max(ST - K, 0.0) : std::max(K - ST, 0.0));
+        double X = disc * ST;
+        double est = Y - beta * (X - EX);
+        sum += est; sum_sq += est * est;
+    }
+    double mean = sum / n;
+    double var = sum_sq / n - mean * mean;
+    return { mean, std::sqrt(var / n) };
+}
 } // namespace mc

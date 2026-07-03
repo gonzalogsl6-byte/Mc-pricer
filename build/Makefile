@@ -129,6 +129,43 @@ pricer/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/pricer.dir/build.make CMakeFiles/pricer.dir/build
 .PHONY : pricer/fast
 
+#=============================================================================
+# Target rules for targets named mc_cpp
+
+# Build rule for target.
+mc_cpp: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mc_cpp
+.PHONY : mc_cpp
+
+# fast build rule for target.
+mc_cpp/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mc_cpp.dir/build.make CMakeFiles/mc_cpp.dir/build
+.PHONY : mc_cpp/fast
+
+bindings/bindings.o: bindings/bindings.cpp.o
+.PHONY : bindings/bindings.o
+
+# target to build an object file
+bindings/bindings.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mc_cpp.dir/build.make CMakeFiles/mc_cpp.dir/bindings/bindings.cpp.o
+.PHONY : bindings/bindings.cpp.o
+
+bindings/bindings.i: bindings/bindings.cpp.i
+.PHONY : bindings/bindings.i
+
+# target to preprocess a source file
+bindings/bindings.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mc_cpp.dir/build.make CMakeFiles/mc_cpp.dir/bindings/bindings.cpp.i
+.PHONY : bindings/bindings.cpp.i
+
+bindings/bindings.s: bindings/bindings.cpp.s
+.PHONY : bindings/bindings.s
+
+# target to generate assembly for a file
+bindings/bindings.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mc_cpp.dir/build.make CMakeFiles/mc_cpp.dir/bindings/bindings.cpp.s
+.PHONY : bindings/bindings.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -161,7 +198,11 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
+	@echo "... mc_cpp"
 	@echo "... pricer"
+	@echo "... bindings/bindings.o"
+	@echo "... bindings/bindings.i"
+	@echo "... bindings/bindings.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

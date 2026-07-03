@@ -64,10 +64,12 @@ CMAKE_BINARY_DIR = /Users/gonzalo/projects/mc-pricer/build
 
 # The main recursive "all" target.
 all: CMakeFiles/pricer.dir/all
+all: CMakeFiles/mc_cpp.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/pricer.dir/codegen
+codegen: CMakeFiles/mc_cpp.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -76,6 +78,7 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/pricer.dir/clean
+clean: CMakeFiles/mc_cpp.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -85,7 +88,7 @@ clean: CMakeFiles/pricer.dir/clean
 CMakeFiles/pricer.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/pricer.dir/build.make CMakeFiles/pricer.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/pricer.dir/build.make CMakeFiles/pricer.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/gonzalo/projects/mc-pricer/build/CMakeFiles --progress-num=1,2 "Built target pricer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/gonzalo/projects/mc-pricer/build/CMakeFiles --progress-num=3,4 "Built target pricer"
 .PHONY : CMakeFiles/pricer.dir/all
 
 # Build rule for subdir invocation for target.
@@ -102,13 +105,45 @@ pricer: CMakeFiles/pricer.dir/rule
 # codegen rule for target.
 CMakeFiles/pricer.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/pricer.dir/build.make CMakeFiles/pricer.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/gonzalo/projects/mc-pricer/build/CMakeFiles --progress-num=1,2 "Finished codegen for target pricer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/gonzalo/projects/mc-pricer/build/CMakeFiles --progress-num=3,4 "Finished codegen for target pricer"
 .PHONY : CMakeFiles/pricer.dir/codegen
 
 # clean rule for target.
 CMakeFiles/pricer.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/pricer.dir/build.make CMakeFiles/pricer.dir/clean
 .PHONY : CMakeFiles/pricer.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/mc_cpp.dir
+
+# All Build rule for target.
+CMakeFiles/mc_cpp.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mc_cpp.dir/build.make CMakeFiles/mc_cpp.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mc_cpp.dir/build.make CMakeFiles/mc_cpp.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/gonzalo/projects/mc-pricer/build/CMakeFiles --progress-num=1,2 "Built target mc_cpp"
+.PHONY : CMakeFiles/mc_cpp.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/mc_cpp.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/gonzalo/projects/mc-pricer/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/mc_cpp.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/gonzalo/projects/mc-pricer/build/CMakeFiles 0
+.PHONY : CMakeFiles/mc_cpp.dir/rule
+
+# Convenience name for target.
+mc_cpp: CMakeFiles/mc_cpp.dir/rule
+.PHONY : mc_cpp
+
+# codegen rule for target.
+CMakeFiles/mc_cpp.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mc_cpp.dir/build.make CMakeFiles/mc_cpp.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/gonzalo/projects/mc-pricer/build/CMakeFiles --progress-num=1,2 "Finished codegen for target mc_cpp"
+.PHONY : CMakeFiles/mc_cpp.dir/codegen
+
+# clean rule for target.
+CMakeFiles/mc_cpp.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mc_cpp.dir/build.make CMakeFiles/mc_cpp.dir/clean
+.PHONY : CMakeFiles/mc_cpp.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.
